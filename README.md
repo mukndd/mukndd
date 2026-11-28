@@ -26,9 +26,9 @@ I build products end to end: from ambiguous requirements and UX through frontend
 
 <!-- STATS:START -->
 <p align="center">
-  <img src="stats/cards/desktop.svg" width="796" alt="Findin: 596 visitors (tracked identities). 36 this week. 331 players. 42 countries. Asterisms: 292 visitors (tracked identities). 83 this week. 126 engaged. 33 countries. Portfolio: 117 visitors (tracked identities). 17 this week. 42 resume views. 9 countries. Chromelo: 54 visitors (tracked identities). 13 this week. 5 countries" />
+  <img src="stats/cards/desktop.svg" width="796" alt="Findin: 598 visitors (tracked identities). 35 this week. 333 players. 42 countries. Asterisms: 294 visitors (tracked identities). 69 this week. 126 engaged. 33 countries. Portfolio: 120 visitors (tracked identities). 18 this week. 42 resume views. 9 countries. Chromelo: 54 visitors (tracked identities). 11 this week. 5 countries" />
 </p>
-<p align="center"><sub>Updated 28 Nov 2026</sub></p>
+<p align="center"><sub>Updated 29 Nov 2026</sub></p>
 <!-- STATS:END -->
 
 ---
