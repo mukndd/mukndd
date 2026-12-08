@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T08:26:25.957Z",
+  "generatedAt": "2026-12-08T02:12:19.215Z",
   "projects": {
     "originull": {
       "name": "Originull",
@@ -42,60 +42,60 @@
           "definition": "Unique tracked person IDs with page_view events on Findin production hosts.",
           "cardDefinition": "Tracked IDs",
           "source": "posthog",
-          "value": 617,
+          "value": 618,
           "status": "live",
           "verified": true,
-          "asOf": "2026-12-07",
-          "matchingEventRows": 2789,
-          "qualifyingEventRows": 2775,
+          "asOf": "2026-12-08",
+          "matchingEventRows": 2797,
+          "qualifyingEventRows": 2783,
           "likelyBotEventRows": 14,
           "virtualBotEventRows": 14,
           "missingUserAgentEventRows": 0,
           "excludedCohortEventRows": 0,
           "missingPersonIdEventRows": 0,
-          "latestIncludedEventAt": "2026-12-07T04:51:50.113000Z",
-          "latestObservedEventAt": "2026-12-07T04:51:50.113000Z",
-          "queryRefreshedAt": "2026-12-07T08:26:34.157Z"
+          "latestIncludedEventAt": "2026-12-07T23:09:16.416000Z",
+          "latestObservedEventAt": "2026-12-07T23:09:22.242000Z",
+          "queryRefreshedAt": "2026-12-08T02:12:21.761Z"
         },
         "this_week": {
           "label": "this week",
           "definition": "Unique tracked person IDs with page_view events during the rolling 7 days.",
           "cardDefinition": "Rolling 7 days",
           "source": "posthog",
-          "value": 30,
+          "value": 29,
           "status": "live",
           "verified": true,
-          "asOf": "2026-12-07",
-          "matchingEventRows": 117,
-          "qualifyingEventRows": 117,
+          "asOf": "2026-12-08",
+          "matchingEventRows": 105,
+          "qualifyingEventRows": 105,
           "likelyBotEventRows": 0,
           "virtualBotEventRows": 0,
           "missingUserAgentEventRows": 0,
           "excludedCohortEventRows": 0,
           "missingPersonIdEventRows": 0,
-          "latestIncludedEventAt": "2026-12-07T04:51:50.113000Z",
-          "latestObservedEventAt": "2026-12-07T04:51:50.113000Z",
-          "queryRefreshedAt": "2026-12-07T08:26:36.516Z"
+          "latestIncludedEventAt": "2026-12-07T23:09:16.416000Z",
+          "latestObservedEventAt": "2026-12-07T23:09:22.242000Z",
+          "queryRefreshedAt": "2026-12-08T02:12:23.659Z"
         },
         "players": {
           "label": "players",
           "definition": "Unique tracked person IDs with a daily start or practice completion event.",
           "cardDefinition": "Puzzle identities",
           "source": "posthog",
-          "value": 342,
+          "value": 343,
           "status": "live",
           "verified": true,
-          "asOf": "2026-12-07",
-          "matchingEventRows": 1162,
-          "qualifyingEventRows": 1160,
+          "asOf": "2026-12-08",
+          "matchingEventRows": 1166,
+          "qualifyingEventRows": 1164,
           "likelyBotEventRows": 2,
           "virtualBotEventRows": 2,
           "missingUserAgentEventRows": 0,
           "excludedCohortEventRows": 0,
           "missingPersonIdEventRows": 0,
-          "latestIncludedEventAt": "2026-12-07T04:50:19.522000Z",
-          "latestObservedEventAt": "2026-12-07T04:51:50.113000Z",
-          "queryRefreshedAt": "2026-12-07T08:26:40.013Z"
+          "latestIncludedEventAt": "2026-12-07T23:09:22.242000Z",
+          "latestObservedEventAt": "2026-12-07T23:09:22.242000Z",
+          "queryRefreshedAt": "2026-12-08T02:12:25.645Z"
         },
         "countries": {
           "label": "countries",
@@ -105,24 +105,24 @@
           "value": 43,
           "status": "live",
           "verified": true,
-          "asOf": "2026-12-07",
-          "matchingEventRows": 2789,
-          "qualifyingEventRows": 2775,
+          "asOf": "2026-12-08",
+          "matchingEventRows": 2797,
+          "qualifyingEventRows": 2783,
           "likelyBotEventRows": 14,
           "virtualBotEventRows": 14,
           "missingUserAgentEventRows": 0,
           "excludedCohortEventRows": 0,
           "missingPersonIdEventRows": 0,
-          "latestIncludedEventAt": "2026-12-07T04:51:50.113000Z",
-          "latestObservedEventAt": "2026-12-07T04:51:50.113000Z",
-          "queryRefreshedAt": "2026-12-07T08:26:42.422Z"
+          "latestIncludedEventAt": "2026-12-07T23:09:16.416000Z",
+          "latestObservedEventAt": "2026-12-07T23:09:22.242000Z",
+          "queryRefreshedAt": "2026-12-08T02:12:27.131Z"
         }
       },
       "trackingStatus": "tracked",
-      "queryRefreshedAt": "2026-12-07T08:26:42.422Z",
-      "latestIncludedEventAt": "2026-12-07T04:51:50.113000Z",
-      "observedEventRows": 29725,
-      "latestObservedEventAt": "2026-12-07T04:51:50.113000Z"
+      "queryRefreshedAt": "2026-12-08T02:12:27.131Z",
+      "latestIncludedEventAt": "2026-12-07T23:09:22.242000Z",
+      "observedEventRows": 29800,
+      "latestObservedEventAt": "2026-12-07T23:09:22.242000Z"
     },
     "asterisms": {
       "name": "Asterisms",
@@ -137,7 +137,7 @@
           "value": 302,
           "status": "live",
           "verified": true,
-          "asOf": "2026-12-07",
+          "asOf": "2026-12-08",
           "matchingEventRows": 1207,
           "qualifyingEventRows": 1175,
           "likelyBotEventRows": 405,
@@ -147,7 +147,7 @@
           "missingPersonIdEventRows": 0,
           "latestIncludedEventAt": "2026-12-07T04:52:25.308000Z",
           "latestObservedEventAt": "2026-12-07T04:52:25.308000Z",
-          "queryRefreshedAt": "2026-12-07T08:26:44.476Z"
+          "queryRefreshedAt": "2026-12-08T02:12:29.276Z"
         },
         "this_week": {
           "label": "this week",
@@ -157,17 +157,17 @@
           "value": 8,
           "status": "live",
           "verified": true,
-          "asOf": "2026-12-07",
-          "matchingEventRows": 50,
-          "qualifyingEventRows": 50,
-          "likelyBotEventRows": 50,
-          "virtualBotEventRows": 50,
-          "missingUserAgentEventRows": 50,
+          "asOf": "2026-12-08",
+          "matchingEventRows": 43,
+          "qualifyingEventRows": 43,
+          "likelyBotEventRows": 43,
+          "virtualBotEventRows": 43,
+          "missingUserAgentEventRows": 43,
           "excludedCohortEventRows": 0,
           "missingPersonIdEventRows": 0,
           "latestIncludedEventAt": "2026-12-07T04:52:25.308000Z",
           "latestObservedEventAt": "2026-12-07T04:52:25.308000Z",
-          "queryRefreshedAt": "2026-12-07T08:26:47.515Z"
+          "queryRefreshedAt": "2026-12-08T02:12:30.634Z"
         },
         "engaged": {
           "label": "engaged",
@@ -177,7 +177,7 @@
           "value": 130,
           "status": "live",
           "verified": true,
-          "asOf": "2026-12-07",
+          "asOf": "2026-12-08",
           "matchingEventRows": 463,
           "qualifyingEventRows": 463,
           "likelyBotEventRows": 111,
@@ -187,7 +187,7 @@
           "missingPersonIdEventRows": 0,
           "latestIncludedEventAt": "2026-12-05T12:04:29.362000Z",
           "latestObservedEventAt": "2026-12-07T04:52:25.308000Z",
-          "queryRefreshedAt": "2026-12-07T08:26:49.692Z"
+          "queryRefreshedAt": "2026-12-08T02:12:32.359Z"
         },
         "countries": {
           "label": "countries",
@@ -197,7 +197,7 @@
           "value": 34,
           "status": "live",
           "verified": true,
-          "asOf": "2026-12-07",
+          "asOf": "2026-12-08",
           "matchingEventRows": 1207,
           "qualifyingEventRows": 1175,
           "likelyBotEventRows": 405,
@@ -207,11 +207,11 @@
           "missingPersonIdEventRows": 0,
           "latestIncludedEventAt": "2026-12-07T04:52:25.308000Z",
           "latestObservedEventAt": "2026-12-07T04:52:25.308000Z",
-          "queryRefreshedAt": "2026-12-07T08:26:52.078Z"
+          "queryRefreshedAt": "2026-12-08T02:12:33.927Z"
         }
       },
       "trackingStatus": "tracked",
-      "queryRefreshedAt": "2026-12-07T08:26:52.078Z",
+      "queryRefreshedAt": "2026-12-08T02:12:33.927Z",
       "latestIncludedEventAt": "2026-12-07T04:52:25.308000Z",
       "observedEventRows": 3590,
       "latestObservedEventAt": "2026-12-07T04:52:25.308000Z"
@@ -262,37 +262,37 @@
           "value": 172,
           "status": "live",
           "verified": true,
-          "asOf": "2026-12-07",
-          "matchingEventRows": 295,
-          "qualifyingEventRows": 295,
-          "likelyBotEventRows": 295,
-          "virtualBotEventRows": 295,
-          "missingUserAgentEventRows": 295,
+          "asOf": "2026-12-08",
+          "matchingEventRows": 297,
+          "qualifyingEventRows": 297,
+          "likelyBotEventRows": 297,
+          "virtualBotEventRows": 297,
+          "missingUserAgentEventRows": 297,
           "excludedCohortEventRows": 0,
           "missingPersonIdEventRows": 0,
-          "latestIncludedEventAt": "2026-12-07T06:54:47.193000Z",
-          "latestObservedEventAt": "2026-12-07T06:54:47.193000Z",
-          "queryRefreshedAt": "2026-12-07T08:26:53.804Z"
+          "latestIncludedEventAt": "2026-12-07T18:04:24.506000Z",
+          "latestObservedEventAt": "2026-12-07T18:04:24.506000Z",
+          "queryRefreshedAt": "2026-12-08T02:12:35.330Z"
         },
         "this_week": {
           "label": "this week",
           "definition": "Unique tracked person IDs with $pageview events during the rolling 7 days.",
           "cardDefinition": "Rolling 7 days",
           "source": "posthog",
-          "value": 45,
+          "value": 40,
           "status": "live",
           "verified": true,
-          "asOf": "2026-12-07",
-          "matchingEventRows": 84,
-          "qualifyingEventRows": 84,
-          "likelyBotEventRows": 84,
-          "virtualBotEventRows": 84,
-          "missingUserAgentEventRows": 84,
+          "asOf": "2026-12-08",
+          "matchingEventRows": 76,
+          "qualifyingEventRows": 76,
+          "likelyBotEventRows": 76,
+          "virtualBotEventRows": 76,
+          "missingUserAgentEventRows": 76,
           "excludedCohortEventRows": 0,
           "missingPersonIdEventRows": 0,
-          "latestIncludedEventAt": "2026-12-07T06:54:47.193000Z",
-          "latestObservedEventAt": "2026-12-07T06:54:47.193000Z",
-          "queryRefreshedAt": "2026-12-07T08:26:55.636Z"
+          "latestIncludedEventAt": "2026-12-07T18:04:24.506000Z",
+          "latestObservedEventAt": "2026-12-07T18:04:24.506000Z",
+          "queryRefreshedAt": "2026-12-08T02:12:36.691Z"
         },
         "resume": {
           "label": "resume views",
@@ -302,7 +302,7 @@
           "value": 60,
           "status": "live",
           "verified": true,
-          "asOf": "2026-12-07",
+          "asOf": "2026-12-08",
           "matchingEventRows": 124,
           "qualifyingEventRows": 124,
           "likelyBotEventRows": 124,
@@ -311,8 +311,8 @@
           "excludedCohortEventRows": 0,
           "missingPersonIdEventRows": 0,
           "latestIncludedEventAt": "2026-12-06T04:50:34.457000Z",
-          "latestObservedEventAt": "2026-12-07T06:54:47.193000Z",
-          "queryRefreshedAt": "2026-12-07T08:26:57.510Z"
+          "latestObservedEventAt": "2026-12-07T18:04:24.506000Z",
+          "queryRefreshedAt": "2026-12-08T02:12:38.629Z"
         },
         "countries": {
           "label": "countries",
@@ -322,24 +322,24 @@
           "value": 9,
           "status": "live",
           "verified": true,
-          "asOf": "2026-12-07",
-          "matchingEventRows": 295,
-          "qualifyingEventRows": 295,
-          "likelyBotEventRows": 295,
-          "virtualBotEventRows": 295,
-          "missingUserAgentEventRows": 295,
+          "asOf": "2026-12-08",
+          "matchingEventRows": 297,
+          "qualifyingEventRows": 297,
+          "likelyBotEventRows": 297,
+          "virtualBotEventRows": 297,
+          "missingUserAgentEventRows": 297,
           "excludedCohortEventRows": 0,
           "missingPersonIdEventRows": 0,
-          "latestIncludedEventAt": "2026-12-07T06:54:47.193000Z",
-          "latestObservedEventAt": "2026-12-07T06:54:47.193000Z",
-          "queryRefreshedAt": "2026-12-07T08:26:59.104Z"
+          "latestIncludedEventAt": "2026-12-07T18:04:24.506000Z",
+          "latestObservedEventAt": "2026-12-07T18:04:24.506000Z",
+          "queryRefreshedAt": "2026-12-08T02:12:40.205Z"
         }
       },
       "trackingStatus": "tracked",
-      "queryRefreshedAt": "2026-12-07T08:26:59.104Z",
-      "latestIncludedEventAt": "2026-12-07T06:54:47.193000Z",
-      "observedEventRows": 477,
-      "latestObservedEventAt": "2026-12-07T06:54:47.193000Z"
+      "queryRefreshedAt": "2026-12-08T02:12:40.205Z",
+      "latestIncludedEventAt": "2026-12-07T18:04:24.506000Z",
+      "observedEventRows": 479,
+      "latestObservedEventAt": "2026-12-07T18:04:24.506000Z"
     },
     "chromelo": {
       "name": "Chromelo",
@@ -354,7 +354,7 @@
           "value": 58,
           "status": "live",
           "verified": true,
-          "asOf": "2026-12-07",
+          "asOf": "2026-12-08",
           "matchingEventRows": 107,
           "qualifyingEventRows": 107,
           "likelyBotEventRows": 107,
@@ -364,7 +364,7 @@
           "missingPersonIdEventRows": 0,
           "latestIncludedEventAt": "2026-12-06T14:01:20.407000Z",
           "latestObservedEventAt": "2026-12-06T14:01:20.407000Z",
-          "queryRefreshedAt": "2026-12-07T08:27:00.621Z"
+          "queryRefreshedAt": "2026-12-08T02:12:41.783Z"
         },
         "this_week": {
           "label": "this week",
@@ -374,7 +374,7 @@
           "value": 5,
           "status": "live",
           "verified": true,
-          "asOf": "2026-12-07",
+          "asOf": "2026-12-08",
           "matchingEventRows": 20,
           "qualifyingEventRows": 20,
           "likelyBotEventRows": 20,
@@ -384,7 +384,7 @@
           "missingPersonIdEventRows": 0,
           "latestIncludedEventAt": "2026-12-06T14:01:20.407000Z",
           "latestObservedEventAt": "2026-12-06T14:01:20.407000Z",
-          "queryRefreshedAt": "2026-12-07T08:27:03.147Z"
+          "queryRefreshedAt": "2026-12-08T02:12:43.293Z"
         },
         "countries": {
           "label": "countries",
@@ -394,7 +394,7 @@
           "value": 5,
           "status": "live",
           "verified": true,
-          "asOf": "2026-12-07",
+          "asOf": "2026-12-08",
           "matchingEventRows": 107,
           "qualifyingEventRows": 107,
           "likelyBotEventRows": 107,
@@ -404,11 +404,11 @@
           "missingPersonIdEventRows": 0,
           "latestIncludedEventAt": "2026-12-06T14:01:20.407000Z",
           "latestObservedEventAt": "2026-12-06T14:01:20.407000Z",
-          "queryRefreshedAt": "2026-12-07T08:27:04.827Z"
+          "queryRefreshedAt": "2026-12-08T02:12:45.116Z"
         }
       },
       "trackingStatus": "tracked",
-      "queryRefreshedAt": "2026-12-07T08:27:04.827Z",
+      "queryRefreshedAt": "2026-12-08T02:12:45.116Z",
       "latestIncludedEventAt": "2026-12-06T14:01:20.407000Z",
       "observedEventRows": 107,
       "latestObservedEventAt": "2026-12-06T14:01:20.407000Z"
