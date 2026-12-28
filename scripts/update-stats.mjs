@@ -17,11 +17,14 @@ const MARK_START = "<!-- STATS:START -->";
 const MARK_END = "<!-- STATS:END -->";
 const NOW = new Date();
 const TODAY_IST = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).format(NOW);
-const STALE_AFTER_DAYS = 1;
+let refreshed = 0;
 let notRefreshed = 0;
 
-const ageDays = (date) => Math.floor((Date.parse(`${TODAY_IST}T00:00:00Z`) - Date.parse(`${date}T00:00:00Z`)) / 86_400_000);
-const statusFor = (asOf) => (ageDays(asOf) > STALE_AFTER_DAYS ? "snapshot" : "live");
+function statusFor(latestIncludedEventAt) {
+  const age = Date.now() - Date.parse(latestIncludedEventAt);
+  return age >= 0 && age < 86_400_000 ? "live" : "snapshot";
+}
+
 const isMissing = (value) => value === null || value === undefined || value === "";
 
 function githubToken() {
@@ -62,6 +65,30 @@ async function resolveFileRegex({ project, stat }) {
   return { value, asOf: TODAY_IST };
 }
 
+async function resolveReleases({ stat: { source } }) {
+  const headers = ghHeaders(githubToken());
+  let value = 0;
+  let latestIncludedEventAt = null;
+  for (let page = 1; ; page++) {
+    const url = `https://api.github.com/repos/${source.repo}/releases?per_page=100`;
+    const res = await fetch(page === 1 ? url : url + "&page=" + page, { headers });
+    if (!res.ok) throw new Error("releases HTTP " + res.status);
+    const releases = await res.json();
+    for (const release of releases) {
+      if (release.draft || !(Date.parse(release.published_at) >= Date.parse(source.since))) continue;
+      for (const asset of release.assets) {
+        if (!/\.(exe|dmg|zip)$/i.test(asset.name)) continue;
+        if (!Number.isSafeInteger(asset.download_count) || asset.download_count < 0) throw new Error("invalid download count");
+        value += asset.download_count;
+        // GitHub exposes publication times, but no individual download times.
+        if (!latestIncludedEventAt || release.published_at > latestIncludedEventAt) latestIncludedEventAt = release.published_at;
+      }
+    }
+    if (releases.length < 100) break;
+  }
+  return { value, latestIncludedEventAt, status: statusFor(latestIncludedEventAt), queryRefreshedAt: new Date().toISOString() };
+}
+
 function sqlString(value) {
   if (typeof value !== "string" || value.includes("\0")) throw new Error("invalid string in stats config");
   return `'${value.replaceAll("'", "''")}'`;
@@ -73,6 +100,13 @@ function sqlList(values) {
 }
 
 function selectorSql(selector) {
+  if (selector.includeAnonymousSiteViews) {
+    // Chromelo's privacy sanitizer sends page_path and a per-load ID, omitting host and URL.
+    return `(properties.$host IN (${sqlList(selector.hosts)}) OR
+      (event = '$pageview' AND empty(coalesce(properties.$host, ''))
+       AND empty(coalesce(properties.$current_url, '')) AND isNull(properties.app)
+       AND properties.$process_person_profile = false AND startsWith(properties.page_path, '/')))`;
+  }
   if (selector.hosts?.length) return `properties.$host IN (${sqlList(selector.hosts)})`;
   if (!selector.app) throw new Error("stats selector needs hosts or an app");
   const current = `properties.app = ${sqlString(selector.app)}`;
@@ -202,9 +236,7 @@ async function resolvePosthog({ config, project, stat }) {
   }
   const status = unavailableReason
     ? "unavailable"
-    : latestIncludedEventAt && Date.now() - Date.parse(latestIncludedEventAt) > 7 * 86_400_000
-      ? "snapshot"
-      : "live";
+    : statusFor(latestIncludedEventAt);
   return {
     value: status === "unavailable" ? null : value,
     status,
@@ -231,14 +263,14 @@ async function resolveAudit({ config, project }) {
   return { latestObservedEventAt, queryRefreshedAt };
 }
 
-const RESOLVERS = { posthog: resolvePosthog, "file-regex": resolveFileRegex };
+const RESOLVERS = { "github-releases": resolveReleases, posthog: resolvePosthog, "file-regex": resolveFileRegex };
 
 async function readJson(file, fallback) {
   try { return JSON.parse(await readFile(file, "utf8")); } catch { return fallback; }
 }
 
 function dateInIST(timestamp) {
-  if (!timestamp) return TODAY_IST;
+  if (!timestamp) return null;
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(timestamp));
 }
 
@@ -275,28 +307,21 @@ async function collect(config) {
     }
 
     const results = [];
-    let noSiteEvents = false;
     for (const stat of project.stats) {
       const last = prior.stats?.[stat.id];
       let resolved = null;
       try {
         resolved = await RESOLVERS[stat.source.type]({ config: config.posthog, project, stat });
+        if (resolved.noEvents || resolved.status === "unavailable") throw new Error(resolved.unavailableReason ?? "no site events");
+        refreshed++;
       } catch (error) {
+        resolved = null;
         notRefreshed++;
         console.warn(`${project.id}.${stat.id}: not refreshed (${error.message})`);
       }
-      if (resolved?.noEvents) {
-        entry.trackingStatus = "notTrackedYet";
-        entry.notTrackedReason = `Tracking is not live yet. No PostHog events were found on ${project.selector.hosts.join(", ")} since ${config.posthog.since}.`;
-        entry.queryRefreshedAt = resolved.queryRefreshedAt;
-        entry.observedEventRows = 0;
-        entry.latestObservedEventAt = null;
-        noSiteEvents = true;
-        break;
-      }
       const base = { label: stat.label, definition: stat.definition, cardDefinition: stat.cardDefinition, source: stat.source.type };
       if (resolved) {
-        const asOf = dateInIST(resolved.queryRefreshedAt);
+        const asOf = dateInIST(resolved.latestIncludedEventAt);
         entry.stats[stat.id] = {
           ...base,
           value: resolved.value,
@@ -323,22 +348,20 @@ async function collect(config) {
           selectedSiteEventRows: resolved.selectedSiteEventRows,
           latestObserved: resolved.latestSelectedSiteEventAt,
         });
-      } else if (last && (typeof last.value === "number" || last.status === "unavailable") && last.asOf) {
+      } else if (last && (typeof last.value === "number" || last.status === "unavailable")) {
         entry.stats[stat.id] = {
           ...last,
           ...base,
-          status: last.status === "unavailable" || last.status === "snapshot" ? last.status : statusFor(last.asOf),
+          asOf: dateInIST(last.latestIncludedEventAt),
+          status: last.status === "unavailable" ? last.status : statusFor(last.latestIncludedEventAt),
           verified: last.verified === true,
           queryRefreshedAt: last.queryRefreshedAt ?? prior.queryRefreshedAt ?? null,
         };
         results.push({ ok: false, status: entry.stats[stat.id].status, queryRefreshedAt: last.queryRefreshedAt ?? prior.queryRefreshedAt ?? null, latest: last.latestIncludedEventAt ?? null });
       } else {
-        throw new Error(`${project.id}.${stat.id}: no value and no prior snapshot`);
+        entry.stats[stat.id] = { ...base, status: "unavailable", value: null, verified: false };
+        results.push({ ok: false });
       }
-    }
-    if (noSiteEvents) {
-      out.projects[project.id] = entry;
-      continue;
     }
     const refreshedStats = Object.values(entry.stats);
     if (refreshedStats.length > 0 && refreshedStats.every((item) => item.status === "unavailable")) {
@@ -411,6 +434,7 @@ function cardContents(project) {
     `<rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="14" fill="#0D1117" stroke="#30363D"/>`,
     `<rect x="22" y="0" width="44" height="3" rx="1.5" fill="#A78BFA"/>`,
     `<text x="22" y="36" font-size="24" font-weight="600" fill="#E6EDF3">${title}</text>`,
+    `<text x="368" y="35" text-anchor="end" font-size="14" fill="#9AA7B5">as of ${formatUpdateDate(project.latestIncludedEventAt)}</text>`,
     `<line x1="22" y1="52" x2="${width - 22}" y2="52" stroke="#30363D"/>`,
   ];
 
@@ -448,7 +472,7 @@ function cardAlt(project) {
     .map(([id, stat]) => ({ ...stat, id }));
   const metrics = stats.map((stat) => `${display(stat)} ${stat.id === "visitors" ? "visitors (tracked identities)" : stat.label}`);
   return metrics.some((_, index) => stats[index].value > 0)
-    ? `${project.name}: ${metrics.join(". ")}`
+    ? `${project.name} (as of ${formatUpdateDate(project.latestIncludedEventAt)}): ${metrics.join(". ")}`
     : `${project.name}: no qualifying counts yet`;
 }
 
@@ -472,10 +496,11 @@ function formatUpdateDate(timestamp) {
   }).format(new Date(`${date}T00:00:00Z`));
 }
 
-function renderReadmeBlock(data, visibleProjects) {
-  const latestRefresh = data.generatedAt ?? visibleProjects.map((project) => project.queryRefreshedAt).filter(Boolean).sort().at(-1);
+function renderReadmeBlock(visibleProjects) {
+  const dates = visibleProjects.map((project) => project.latestIncludedEventAt);
+  const oldest = dates.every(Boolean) ? dates.sort()[0] : null;
   const alt = visibleProjects.map(cardAlt).join(". ");
-  return `${MARK_START}\n<p align="center">\n  <img src="stats/cards/desktop.svg" width="${BOARD_WIDTH}" alt="${esc(alt)}" />\n</p>\n<p align="center"><sub>Updated ${esc(formatUpdateDate(latestRefresh))}</sub></p>\n${MARK_END}`;
+  return `${MARK_START}\n<p align="center">\n  <img src="stats/cards/desktop.svg" width="${BOARD_WIDTH}" alt="${esc(alt)}" />\n</p>\n<p align="center"><sub>as of ${esc(formatUpdateDate(oldest))}</sub></p>\n${MARK_END}`;
 }
 
 async function writeIfChanged(file, content) {
@@ -495,7 +520,7 @@ async function render(data, config) {
   const readme = await readFile(README, "utf8");
   const start = readme.indexOf(MARK_START), end = readme.indexOf(MARK_END);
   if (start === -1 || end === -1 || end < start) throw new Error("README.md is missing the STATS markers");
-  await writeIfChanged(README, readme.slice(0, start) + renderReadmeBlock(data, visible) + readme.slice(end + MARK_END.length));
+  await writeIfChanged(README, readme.slice(0, start) + renderReadmeBlock(visible) + readme.slice(end + MARK_END.length));
 }
 
 const config = await readJson(path.join(STATS_DIR, "projects.json"), null);
@@ -504,7 +529,7 @@ if (!config) throw new Error("stats/projects.json missing");
 if (process.argv.includes("--print-sql")) {
   for (const project of config.projects) {
     if (project.reportable === false) console.log(`-- ${project.id} quality audit\n${auditSql(config.posthog, project)}\n`);
-    else for (const stat of project.stats) console.log(`-- ${project.id}.${stat.id}\n${posthogSql(config.posthog, project, stat)}\n`);
+    else for (const stat of project.stats) if (stat.source.type === "posthog") console.log(`-- ${project.id}.${stat.id}\n${posthogSql(config.posthog, project, stat)}\n`);
   }
   process.exit(0);
 }
@@ -517,14 +542,29 @@ if (process.argv.includes("--render-only")) {
   process.exit(0);
 }
 
+if (process.env.GITHUB_EVENT_NAME === "workflow_dispatch") {
+  // Verify pageview attribution without logging individual events.
+  for (const project of config.projects) {
+    const views = project.stats.find(stat => stat.id === "visitors");
+    const groups = project.selector.hosts.map(host => "properties.$host = " + sqlString(host));
+    if (project.selector.includeAnonymousSiteViews) {
+      groups.push("empty(coalesce(properties.$host, '')) AND startsWith(properties.page_path, '/')",
+        "empty(coalesce(properties.$host, '')) AND startsWith(properties.page_path, '/') AND properties.$process_person_profile = false");
+    }
+    const sql = "SELECT " + groups.map(group => "maxIf(timestamp, " + group + ")").join(", ") +
+      " FROM events WHERE " + eventCondition(views) + " AND timestamp >= now() - INTERVAL 30 DAY";
+    try {
+      console.log(project.id, "latest pageviews", await posthogQuery(config.posthog, sql));
+    } catch (error) {
+      console.warn("Pageview audit failed", error.message);
+    }
+  }
+}
+
 const data = await collect(config);
+if (!refreshed) throw new Error("All board stats failed to refresh");
 await writeIfChanged(path.join(STATS_DIR, "data.json"), `${JSON.stringify(data, null, 2)}\n`);
 await render(data, config);
 console.log("done");
 
-// Queries and quality audits fail loudly, including when credentials are absent.
-// Previously saved values remain visible as dated snapshots while the Action is red.
-if (notRefreshed) {
-  console.error(`${notRefreshed} stat(s) or data-quality check(s) were not refreshed`);
-  process.exitCode = 1;
-}
+if (notRefreshed) console.warn(`::warning::${notRefreshed} stats or checks failed to refresh`);

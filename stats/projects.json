@@ -150,28 +150,27 @@
       "name": "Chromelo",
       "url": "https://chromelo.art",
       "window": "Since 25 Aug 2026",
-      "selector": { "hosts": ["chromelo.art", "www.chromelo.art"] },
+      "selector": { "hosts": ["chromelo.art", "www.chromelo.art"], "includeAnonymousSiteViews": true },
       "stats": [
         {
           "id": "visitors",
           "label": "visitors",
           "cardDefinition": "Tracked IDs",
-          "definition": "Unique tracked person IDs with page_view events on chromelo.art production hosts.",
-          "source": { "type": "posthog", "measure": "people", "events": ["page_view"] }
+          "definition": "Unique tracked person IDs with legacy and anonymous Chromelo site pageviews.",
+          "source": { "type": "posthog", "measure": "people", "events": ["page_view", "$pageview"] }
         },
         {
-          "id": "this_week",
-          "label": "this week",
-          "cardDefinition": "Rolling 7 days",
-          "definition": "Unique tracked person IDs with page_view events during the rolling 7 days.",
-          "source": { "type": "posthog", "measure": "people", "events": ["page_view"], "windowDays": 7 }
+          "id": "installs",
+          "label": "installs",
+          "definition": "Downloads of .exe, .dmg and .zip assets on releases published since 10 Dec 2026.",
+          "source": { "type": "github-releases", "repo": "mukndd/chromelo-releases", "since": "2026-12-10" }
         },
         {
           "id": "countries",
           "label": "countries",
           "cardDefinition": "GeoIP locations",
           "definition": "Unique GeoIP country codes on qualifying page_view events.",
-          "source": { "type": "posthog", "measure": "countries", "events": ["page_view"] }
+          "source": { "type": "posthog", "measure": "countries", "events": ["page_view", "$pageview"] }
         }
       ]
     }

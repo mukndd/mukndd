@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T22:24:04.738Z",
+  "generatedAt": "2026-12-28T06:30:51.188Z",
   "projects": {
     "originull": {
       "name": "Originull",
@@ -85,7 +85,7 @@
           "value": 373,
           "status": "live",
           "verified": true,
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-27",
           "matchingEventRows": 1268,
           "qualifyingEventRows": 1266,
           "likelyBotEventRows": 2,
@@ -177,7 +177,7 @@
           "value": 157,
           "status": "live",
           "verified": true,
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-27",
           "matchingEventRows": 544,
           "qualifyingEventRows": 544,
           "likelyBotEventRows": 192,
@@ -348,13 +348,13 @@
       "stats": {
         "visitors": {
           "label": "visitors",
-          "definition": "Unique tracked person IDs with page_view events on chromelo.art production hosts.",
+          "definition": "Unique tracked person IDs with legacy and anonymous Chromelo site pageviews.",
           "cardDefinition": "Tracked IDs",
           "source": "posthog",
           "value": 58,
           "status": "snapshot",
           "verified": true,
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-06",
           "matchingEventRows": 107,
           "qualifyingEventRows": 107,
           "likelyBotEventRows": 107,
@@ -366,26 +366,16 @@
           "latestObservedEventAt": "2026-12-09T13:35:57Z",
           "queryRefreshedAt": "2026-12-27T22:24:19.551Z"
         },
-        "this_week": {
-          "label": "this week",
-          "definition": "Unique tracked person IDs with page_view events during the rolling 7 days.",
-          "cardDefinition": "Rolling 7 days",
-          "source": "posthog",
-          "value": null,
-          "status": "unavailable",
-          "verified": false,
+        "installs": {
+          "label": "installs",
+          "definition": "Downloads of .exe, .dmg and .zip assets on releases published since 10 Dec 2026.",
+          "source": "github-releases",
+          "value": 468,
+          "status": "live",
+          "verified": true,
           "asOf": "2026-12-28",
-          "matchingEventRows": 0,
-          "qualifyingEventRows": 0,
-          "likelyBotEventRows": 0,
-          "virtualBotEventRows": 0,
-          "missingUserAgentEventRows": 0,
-          "excludedCohortEventRows": 0,
-          "missingPersonIdEventRows": 0,
-          "unavailableReason": "No matching events were observed in the rolling 7-day window, and the latest site event is outside that window.",
-          "latestIncludedEventAt": null,
-          "latestObservedEventAt": "2026-12-09T13:35:57Z",
-          "queryRefreshedAt": "2026-12-27T22:24:20.731Z"
+          "latestIncludedEventAt": "2026-12-28T04:56:50Z",
+          "queryRefreshedAt": "2026-12-28T06:30:52.705Z"
         },
         "countries": {
           "label": "countries",
@@ -395,7 +385,7 @@
           "value": 5,
           "status": "snapshot",
           "verified": true,
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-06",
           "matchingEventRows": 107,
           "qualifyingEventRows": 107,
           "likelyBotEventRows": 107,
@@ -410,7 +400,7 @@
       },
       "trackingStatus": "tracked",
       "queryRefreshedAt": "2026-12-27T22:24:21.711Z",
-      "latestIncludedEventAt": "2026-12-06T14:01:20.407000Z",
+      "latestIncludedEventAt": "2026-12-28T04:56:50Z",
       "observedEventRows": 108,
       "latestObservedEventAt": "2026-12-09T13:35:57Z"
     }
