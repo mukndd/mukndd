@@ -141,14 +141,17 @@ function posthogSql(config, project, stat) {
   const matches = eventCondition(stat);
   const included = `(${matches} AND ${includedPersonCondition(config)})`;
   const measure = stat.source.measure ?? "people";
+  const counted = measure === "countries"
+    ? `${included} AND isNotNull(properties.$geoip_country_code) AND properties.$geoip_country_code != ''`
+    : included;
   const value = measure === "countries"
-    ? `uniqIf(properties.$geoip_country_code, ${included} AND isNotNull(properties.$geoip_country_code) AND properties.$geoip_country_code != '')`
+    ? `uniqIf(properties.$geoip_country_code, ${counted})`
     : `uniqIf(person_id, ${included})`;
   if (!["people", "countries"].includes(measure)) throw new Error(`unsupported PostHog measure: ${measure}`);
   return [
     "SELECT",
     `  ${value} AS value,`,
-    `  maxIf(timestamp, ${included}) AS latest_included_event_at,`,
+    `  maxIf(timestamp, ${counted}) AS latest_included_event_at,`,
     `  countIf(${matches}) AS matching_event_rows,`,
     `  countIf(${included}) AS qualifying_event_rows,`,
     `  countIf(${matches} AND isLikelyBot(properties.$raw_user_agent)) AS likely_bot_event_rows,`,
@@ -554,7 +557,8 @@ if (process.env.GITHUB_EVENT_NAME === "workflow_dispatch") {
     const sql = "SELECT " + groups.map(group => "maxIf(timestamp, " + group + ")").join(", ") +
       " FROM events WHERE " + eventCondition(views) + " AND timestamp >= now() - INTERVAL 30 DAY";
     try {
-      console.log(project.id, "latest pageviews", await posthogQuery(config.posthog, sql));
+      const times = await posthogQuery(config.posthog, sql);
+      groups.forEach((group, i) => console.log(project.id, group, Date.parse(times[i]) > 0 ? times[i] : "no recent pageviews"));
     } catch (error) {
       console.warn("Pageview audit failed", error.message);
     }

@@ -169,7 +169,7 @@
           "id": "countries",
           "label": "countries",
           "cardDefinition": "GeoIP locations",
-          "definition": "Unique GeoIP country codes on qualifying page_view events.",
+          "definition": "Unique GeoIP country codes on qualifying Chromelo site pageviews.",
           "source": { "type": "posthog", "measure": "countries", "events": ["page_view", "$pageview"] }
         }
       ]
