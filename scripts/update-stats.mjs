@@ -101,10 +101,13 @@ function sqlList(values) {
 
 function selectorSql(selector) {
   if (selector.includeAnonymousSiteViews) {
-    // Chromelo's privacy sanitizer sends page_path and a per-load ID, omitting host and URL.
+    // Chromelo's privacy sanitizer sends page_path and a per-load ID, omitting host and URL,
+    // and since 29 Dec 2026 stamps app on every event, so accept either a missing app or the site's own.
+    const apps = selector.apps ?? [];
+    const appClause = apps.length ? ` OR properties.app IN (${sqlList(apps)})` : "";
     return `(properties.$host IN (${sqlList(selector.hosts)}) OR
       (event = '$pageview' AND empty(coalesce(properties.$host, ''))
-       AND empty(coalesce(properties.$current_url, '')) AND isNull(properties.app)
+       AND empty(coalesce(properties.$current_url, '')) AND (isNull(properties.app)${appClause})
        AND properties.$process_person_profile = false AND startsWith(properties.page_path, '/')))`;
   }
   if (selector.hosts?.length) return `properties.$host IN (${sqlList(selector.hosts)})`;
@@ -572,3 +575,4 @@ await render(data, config);
 console.log("done");
 
 if (notRefreshed) console.warn(`::warning::${notRefreshed} stats or checks failed to refresh`);
+
