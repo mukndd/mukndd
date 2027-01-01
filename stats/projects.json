@@ -11,21 +11,39 @@
       "name": "Findin",
       "url": "https://findin.world",
       "window": "Since 25 Aug 2026",
-      "selector": { "hosts": ["findin.world", "findin.up.railway.app"] },
+      "selector": {
+        "hosts": [
+          "findin.world",
+          "findin.up.railway.app"
+        ]
+      },
       "stats": [
         {
           "id": "visitors",
           "label": "visitors",
           "cardDefinition": "Tracked IDs",
           "definition": "Unique tracked person IDs with page_view events on Findin production hosts.",
-          "source": { "type": "posthog", "measure": "people", "events": ["page_view"] }
+          "source": {
+            "type": "posthog",
+            "measure": "people",
+            "events": [
+              "page_view"
+            ]
+          }
         },
         {
           "id": "this_week",
           "label": "this week",
           "cardDefinition": "Rolling 7 days",
           "definition": "Unique tracked person IDs with page_view events during the rolling 7 days.",
-          "source": { "type": "posthog", "measure": "people", "events": ["page_view"], "windowDays": 7 }
+          "source": {
+            "type": "posthog",
+            "measure": "people",
+            "events": [
+              "page_view"
+            ],
+            "windowDays": 7
+          }
         },
         {
           "id": "players",
@@ -35,7 +53,10 @@
           "source": {
             "type": "posthog",
             "measure": "people",
-            "events": ["daily_game_started", "practice_puzzle_completed"]
+            "events": [
+              "daily_game_started",
+              "practice_puzzle_completed"
+            ]
           }
         },
         {
@@ -46,7 +67,9 @@
           "source": {
             "type": "posthog",
             "measure": "countries",
-            "events": ["page_view"]
+            "events": [
+              "page_view"
+            ]
           }
         }
       ]
@@ -56,21 +79,38 @@
       "name": "Asterisms",
       "url": "https://asterisms.space",
       "window": "Since 25 Aug 2026",
-      "selector": { "hosts": ["asterisms.space"] },
+      "selector": {
+        "hosts": [
+          "asterisms.space"
+        ]
+      },
       "stats": [
         {
           "id": "visitors",
           "label": "visitors",
           "cardDefinition": "Tracked IDs",
           "definition": "Unique tracked person IDs with page_view events on asterisms.space.",
-          "source": { "type": "posthog", "measure": "people", "events": ["page_view"] }
+          "source": {
+            "type": "posthog",
+            "measure": "people",
+            "events": [
+              "page_view"
+            ]
+          }
         },
         {
           "id": "this_week",
           "label": "this week",
           "cardDefinition": "Rolling 7 days",
           "definition": "Unique tracked person IDs with page_view events during the rolling 7 days.",
-          "source": { "type": "posthog", "measure": "people", "events": ["page_view"], "windowDays": 7 }
+          "source": {
+            "type": "posthog",
+            "measure": "people",
+            "events": [
+              "page_view"
+            ],
+            "windowDays": 7
+          }
         },
         {
           "id": "engaged",
@@ -103,7 +143,9 @@
           "source": {
             "type": "posthog",
             "measure": "countries",
-            "events": ["page_view"]
+            "events": [
+              "page_view"
+            ]
           }
         }
       ]
@@ -113,35 +155,64 @@
       "name": "Portfolio",
       "url": "https://mukndd.com",
       "window": "Since 25 Aug 2026",
-      "selector": { "hosts": ["mukndd.com"] },
+      "selector": {
+        "hosts": [
+          "mukndd.com"
+        ]
+      },
       "stats": [
         {
           "id": "visitors",
           "label": "visitors",
           "cardDefinition": "Tracked IDs",
           "definition": "Unique tracked person IDs with PostHog $pageview events on mukndd.com.",
-          "source": { "type": "posthog", "measure": "people", "events": ["$pageview"] }
+          "source": {
+            "type": "posthog",
+            "measure": "people",
+            "events": [
+              "$pageview"
+            ]
+          }
         },
         {
           "id": "this_week",
           "label": "this week",
           "cardDefinition": "Rolling 7 days",
           "definition": "Unique tracked person IDs with $pageview events during the rolling 7 days.",
-          "source": { "type": "posthog", "measure": "people", "events": ["$pageview"], "windowDays": 7 }
+          "source": {
+            "type": "posthog",
+            "measure": "people",
+            "events": [
+              "$pageview"
+            ],
+            "windowDays": 7
+          }
         },
         {
           "id": "resume",
           "label": "resume views",
           "cardDefinition": "resume_viewed event",
           "definition": "Unique tracked person IDs with the verified resume_viewed event on mukndd.com.",
-          "source": { "type": "posthog", "measure": "people", "events": ["resume_viewed"] }
+          "source": {
+            "type": "posthog",
+            "measure": "people",
+            "events": [
+              "resume_viewed"
+            ]
+          }
         },
         {
           "id": "countries",
           "label": "countries",
           "cardDefinition": "GeoIP locations",
           "definition": "Unique GeoIP country codes on qualifying $pageview events.",
-          "source": { "type": "posthog", "measure": "countries", "events": ["$pageview"] }
+          "source": {
+            "type": "posthog",
+            "measure": "countries",
+            "events": [
+              "$pageview"
+            ]
+          }
         }
       ]
     },
@@ -150,27 +221,54 @@
       "name": "Chromelo",
       "url": "https://chromelo.art",
       "window": "Since 25 Aug 2026",
-      "selector": { "hosts": ["chromelo.art", "www.chromelo.art"], "includeAnonymousSiteViews": true },
+      "selector": {
+        "hosts": [
+          "chromelo.art",
+          "www.chromelo.art"
+        ],
+        "includeAnonymousSiteViews": true,
+        "apps": [
+          "chromelo"
+        ]
+      },
       "stats": [
         {
           "id": "visitors",
           "label": "visitors",
           "cardDefinition": "Tracked IDs",
           "definition": "Unique tracked person IDs with legacy and anonymous Chromelo site pageviews.",
-          "source": { "type": "posthog", "measure": "people", "events": ["page_view", "$pageview"] }
+          "source": {
+            "type": "posthog",
+            "measure": "people",
+            "events": [
+              "page_view",
+              "$pageview"
+            ]
+          }
         },
         {
           "id": "installs",
           "label": "installs",
           "definition": "Downloads of .exe, .dmg and .zip assets on releases published since 10 Dec 2026.",
-          "source": { "type": "github-releases", "repo": "mukndd/chromelo-releases", "since": "2026-12-10" }
+          "source": {
+            "type": "github-releases",
+            "repo": "mukndd/chromelo-releases",
+            "since": "2026-12-10"
+          }
         },
         {
           "id": "countries",
           "label": "countries",
           "cardDefinition": "GeoIP locations",
           "definition": "Unique GeoIP country codes on qualifying Chromelo site pageviews.",
-          "source": { "type": "posthog", "measure": "countries", "events": ["page_view", "$pageview"] }
+          "source": {
+            "type": "posthog",
+            "measure": "countries",
+            "events": [
+              "page_view",
+              "$pageview"
+            ]
+          }
         }
       ]
     }
